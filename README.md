@@ -23,7 +23,7 @@ npm run build
 npm run preview
 ```
 
-The production files are generated in `dist/`.
+The production files are generated in `website/`. Upload the contents of that folder to any static host, or drop the folder into Netlify/Vercel.
 
 ## Configuration
 
