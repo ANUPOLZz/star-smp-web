@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-void: #0B0714;
+  --color-obsidian: #120B21;
+  --color-obsidian-raised: #18102C;
+  --color-royal: #7E22CE;
+  --color-amethyst: #A855F7;
+  --color-gold: #F5B700;
+  --color-gold-bright: #FFD43B;
+}
+
+@layer base {
+  html {
+    background-color: #0B0714;
+    color: #F5F2FF;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+/* Subtle architectural vertical grid lines matching the reference composition */
+.smp-grid-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(168, 85, 247, 0.085) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+  background-position: left top;
+}
+
+@media (max-width: 1024px) {
+  .smp-grid-lines {
+    background-size: calc(100% / 6) 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .smp-grid-lines {
+    background-size: calc(100% / 4) 100%;
+  }
+}
+
+/* Subtle mosaic pixel texture strictly inside the top-left brand tile on wide screens */
+@media (min-width: 1024px) {
+  .brand-tile-mosaic {
+    background-color: #6B21A8;
+    background-image:
+      linear-gradient(135deg, rgba(168, 85, 247, 0.42) 0%, rgba(88, 28, 135, 0.88) 65%, rgba(245, 183, 0, 0.2) 100%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      radial-gradient(circle at 82% 85%, rgba(245, 183, 0, 0.32), transparent 55%);
+    background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100%;
+    box-shadow:
+      inset -1px 0 0 rgba(250, 204, 21, 0.32),
+      inset 0 -1px 0 rgba(192, 132, 252, 0.38),
+      0 0 28px rgba(147, 51, 234, 0.36);
+  }
+}
+
+/* Glowing purple-gold play button icon square from the reference header */
+.play-guide-icon {
+  background: linear-gradient(145deg, #9333EA 0%, #6D28D9 70%, #4C1D95 100%);
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.55),
+    0 0 36px rgba(245, 183, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(245, 183, 0, 0.45);
+  animation: iconPulseGlow 4.2s ease-in-out infinite;
+}
+
+/* Restrained glowing halo solely behind the STAR SMP hero emblem */
+.logo-halo {
+  filter:
+    drop-shadow(0 0 24px rgba(168, 85, 247, 0.46))
+    drop-shadow(0 0 46px rgba(245, 183, 0, 0.22));
+}
+
+/* Pixel-notched Play Now CTA matching the obsidian voxel button in the reference */
+.voxel-cta {
+  position: relative;
+  background: linear-gradient(180deg, #21133C 0%, #140B26 100%);
+  border: 1px solid rgba(245, 183, 0, 0.48);
+  box-shadow:
+    0 8px 30px rgba(88, 28, 135, 0.45),
+    0 0 18px rgba(245, 183, 0, 0.16),
+    inset 0 1px 0 rgba(250, 204, 21, 0.28);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.voxel-cta:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 212, 59, 0.9);
+  box-shadow:
+    0 14px 40px rgba(147, 51, 234, 0.58),
+    0 0 28px rgba(245, 183, 0, 0.38),
+    inset 0 1px 0 rgba(255, 212, 59, 0.5);
+}
+
+.voxel-cta:active {
+  transform: translateY(0px);
+}
+
+/* Prominent External Store CTA */
+.store-gold-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F5B700 0%, #FFD43B 55%, #E09F00 100%);
+  color: #0B0714;
+  box-shadow:
+    0 10px 34px rgba(245, 183, 0, 0.28),
+    0 0 28px rgba(168, 85, 247, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.store-gold-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.store-gold-cta:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 14px 44px rgba(245, 183, 0, 0.45),
+    0 0 36px rgba(168, 85, 247, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.store-gold-cta:hover::after {
+  transform: translateX(120%);
+}
+
+.store-gold-cta:active {
+  transform: translateY(0) scale(1);
+}
+
+/* Interactive purple-gold card hover lift & border glow */
+.smp-card {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.smp-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 183, 0, 0.48);
+  box-shadow:
+    0 12px 32px rgba(88, 28, 135, 0.28),
+    0 0 20px rgba(245, 183, 0, 0.1);
+}
+
+/* Glowing concentric radar ring next to online players count */
+.radar-ring {
+  position: relative;
+  box-shadow:
+    0 0 14px rgba(168, 85, 247, 0.55),
+    0 0 28px rgba(147, 51, 234, 0.28);
+}
+
+.radar-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 183, 0, 0.45);
+  animation: radarRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Scroll reveal animation (compositor-only opacity + transform) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating emblem & glow keyframes */
+@keyframes emblemFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes auraBreath {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes iconPulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(168, 85, 247, 0.48),
+      0 0 28px rgba(245, 183, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(245, 183, 0, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 24px rgba(168, 85, 247, 0.72),
+      0 0 40px rgba(245, 183, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      inset 0 -1px 0 rgba(245, 183, 0, 0.65);
+  }
+}
+
+@keyframes radarRipple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes particleDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), -54px, 0) scale(1.1);
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-emblem-float {
+  animation: emblemFloat 5.5s ease-in-out infinite;
+}
+
+.animate-aura-breath {
+  animation: auraBreath 6s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollBounce 2.4s ease-in-out infinite;
+}
+
+.floating-particle {
+  animation: particleDrift var(--duration, 7s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-emblem-float,
+  .animate-aura-breath,
+  .animate-scroll-cue,
+  .play-guide-icon,
+  .radar-ring::after,
+  .floating-particle {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .floating-particle {
+    opacity: 0.35;
+  }
+
+  .store-gold-cta::after {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
